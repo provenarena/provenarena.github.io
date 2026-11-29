@@ -90,7 +90,7 @@
   clock(); setInterval(clock, 1000);
 
   // ---------- real round data (written every hour by the arena engine) ----------
-  const getData = async (f) => { try { const r = await fetch("data/" + f, { cache: "no-store" }); return r.ok ? await r.json() : null; } catch { return null; } };
+  const getData = async (f) => { try { const r = await fetch("/data/" + f, { cache: "no-store" }); return r.ok ? await r.json() : null; } catch { return null; } };
   const canonical = (v) => Array.isArray(v) ? "[" + v.map(canonical).join(",") + "]" : v && typeof v === "object" ? "{" + Object.keys(v).sort().map((k) => JSON.stringify(k) + ":" + canonical(v[k])).join(",") + "}" : JSON.stringify(v);
   const needsData = $("models") || $("sealJson") || $("term") || $("lbrows");
   const LATEST = needsData ? await getData("latest.json") : null, ROUND = LATEST && LATEST.round;
