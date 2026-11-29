@@ -109,6 +109,12 @@ const leaderboard = [...board.values()].map((b) => ({ player: b.player, name: b.
   .sort((a, b) => a.brier - b.brier || b.hitRate - a.hitRate);
 write(path.join(DATA, "leaderboard.json"), { updatedAt: iso(now), settledRounds: all.filter((r) => r.status === "settled").length, scoring: "mean Brier score, lower is better; invalid answers count as 0.5 probability and never as a hit", players: leaderboard });
 write(path.join(DATA, "index.json"), { updatedAt: iso(now), rounds: all.slice(-500).reverse().map((r) => ({ id: r.id, status: r.status, opensAt: r.opensAtIso, startPrice: r.startPrice, outcome: r.settlement?.outcome || null, seal: r.seal.hash })) });
+// upsets: settled rounds where the coin flip was right and every AI model that answered was wrong
+const upsets = all.filter((r) => r.status === "settled").map((r) => {
+  const coin = r.answers.find((a) => a.player === "baseline/coin-flip"), ais = r.answers.filter((a) => a.kind === "ai" && a.valid);
+  return coin && coin.score?.hit && ais.length && ais.every((a) => !a.score.hit) ? { id: r.id, settledAt: r.settlesAtIso, outcome: r.settlement.outcome, coin: coin.call, ai: ais.map((a) => ({ name: a.name, call: a.call, confidence: a.confidence })) } : null;
+}).filter(Boolean);
+write(path.join(DATA, "upsets.json"), { updatedAt: iso(now), rule: "coin flip right, every AI model that gave a valid answer wrong", upsets });
 const latest = all.at(-1);
 if (latest) write(path.join(DATA, "latest.json"), { updatedAt: iso(now), round: latest, previous: all.filter((r) => r.status === "settled").at(-1) || null });
 log(`done · ${all.length} rounds · ${leaderboard.length} players on the board`);
