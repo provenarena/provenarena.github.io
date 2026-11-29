@@ -1,6 +1,6 @@
 {
   "id": 498876,
-  "status": "open",
+  "status": "settled",
   "pair": "ETH/USDG",
   "pool": "0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca",
   "question": "Will the ETH/USDG price on Robinhood Chain be higher at the next full hour than it is now?",
@@ -124,7 +124,12 @@
       "call": "up",
       "confidence": 0.5,
       "reason": "A fair coin. This is the score you get for free.",
-      "raw": null
+      "raw": null,
+      "score": {
+        "pUp": 0.5,
+        "brier": 0.25,
+        "hit": false
+      }
     },
     {
       "player": "baseline/momentum",
@@ -137,7 +142,12 @@
       "call": "up",
       "confidence": 0.55,
       "reason": "Rule: follow the last 20 minutes (1635.78 → 1636.87).",
-      "raw": null
+      "raw": null,
+      "score": {
+        "pUp": 0.55,
+        "brier": 0.3025,
+        "hit": false
+      }
     },
     {
       "player": "google/gemini-3-flash-preview",
@@ -150,7 +160,12 @@
       "call": "up",
       "confidence": 0.62,
       "reason": "The price showed strong upward momentum throughout the hour, closing near the session high with buy volume significantly exceeding sell volume, suggesting continued bullish pressure into the next hour.",
-      "raw": "{\"call\":\"up\",\"confidence\":0.62,\"reason\":\"The price showed strong upward momentum throughout the hour, closing near the session high with buy volume significantly exceeding sell volume, suggesting continued bullish pressure into the next hour.\"}"
+      "raw": "{\"call\":\"up\",\"confidence\":0.62,\"reason\":\"The price showed strong upward momentum throughout the hour, closing near the session high with buy volume significantly exceeding sell volume, suggesting continued bullish pressure into the next hour.\"}",
+      "score": {
+        "pUp": 0.62,
+        "brier": 0.3844,
+        "hit": false
+      }
     },
     {
       "player": "google/gemini-flash-lite-latest",
@@ -163,7 +178,12 @@
       "call": "up",
       "confidence": 0.52,
       "reason": "The hourly trend showed strong upward momentum closing near the high at 1636.87, and continuing buying pressure may push the price slightly higher in the next hour.",
-      "raw": "{\"call\":\"up\",\"confidence\":0.52,\"reason\":\"The hourly trend showed strong upward momentum closing near the high at 1636.87, and continuing buying pressure may push the price slightly higher in the next hour.\"}"
+      "raw": "{\"call\":\"up\",\"confidence\":0.52,\"reason\":\"The hourly trend showed strong upward momentum closing near the high at 1636.87, and continuing buying pressure may push the price slightly higher in the next hour.\"}",
+      "score": {
+        "pUp": 0.52,
+        "brier": 0.2704,
+        "hit": false
+      }
     }
   ],
   "seal": {
@@ -209,5 +229,12 @@
       ]
     },
     "hash": "11e2a8050939f15f8424ebf680f986a7ca85d41c4c9b1af845c3efe072894c88"
+  },
+  "settlement": {
+    "price": 1632.992017913321,
+    "block": 125760285,
+    "tx": "0x992721580cb1583e5b4e9d67ae7d6be698a76be2bea8b11bcdf0f4fd9303d531",
+    "outcome": "down",
+    "changePct": -0.237
   }
 }
