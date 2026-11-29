@@ -50,14 +50,22 @@ async function getJSON(url, opts = {}, ms = 45000) {
   finally { clearTimeout(t); }
 }
 
-const pick = (available, prefs) => prefs.find((p) => available.includes(p)) || prefs.map((p) => available.find((a) => a.startsWith(p))).find(Boolean);
+// exact id first; otherwise the first id that starts with a preferred prefix (a "flash" prefix never picks a "lite" model)
+const pick = (available, prefs) => prefs.find((p) => available.includes(p)) ||
+  prefs.map((p) => available.find((a) => a.startsWith(p) && (p.includes("lite") || !a.includes("lite")) && !/embed|tts|image|audio|live|vision/i.test(a))).find(Boolean);
 
 /** OpenAI-compatible providers (Groq, OpenRouter, ...). */
 function openAICompat({ provider, base, key, prefs, label }) {
   return async () => {
     const list = await getJSON(base + "/models", { headers: { authorization: "Bearer " + key } });
     const ids = (list.data || []).map((m) => m.id);
-    return prefs.map((group) => pick(ids, group)).filter(Boolean).map((model) => ({
+    let chosen = [...new Set(prefs.map((group) => pick(ids, group)).filter(Boolean))];
+    // free model lists change often: if a preferred one is gone, fill the slot with another free chat model
+    if (provider === "openrouter" && chosen.length < prefs.length) {
+      const spare = ids.filter((m) => m.endsWith(":free") && !chosen.includes(m) && /instruct|chat|llama|qwen|mistral|gemma|deepseek/i.test(m));
+      chosen = chosen.concat(spare.slice(0, prefs.length - chosen.length));
+    }
+    return chosen.map((model) => ({
       id: `${provider}/${model}`, name: label(model), kind: "ai", provider, model,
       answer: async (snap) => {
         const j = await getJSON(base + "/chat/completions", { method: "POST", headers: { authorization: "Bearer " + key, "content-type": "application/json" },
