@@ -69,6 +69,32 @@ if (!fs.existsSync(roundFile(id))) {
   }
 }
 
+// ---------- 2b. freeze holder polls that have closed ----------
+// Each wallet's last vote counts, weighted by its PROVEN balance at this one moment, so moved tokens never count twice.
+if (CONFIG.ballot && CONFIG.ballot.address) {
+  const { rpc, getLogs } = await import("./lib.mjs");
+  const TOKEN = "0x9d0bc8f9a8952aeb8d5f275dbf1e475c5e56b2cd", VOTED = "0x094f80829c509370abb2d421a078ba5926755d3de25d021dacf7bbd19853f7a2";
+  const BAL = CONFIG.ballot.address, PDIR = path.join(DATA, "polls"); fs.mkdirSync(PDIR, { recursive: true });
+  const call = async (to, data) => rpc("eth_call", [{ to, data }, "latest"]);
+  const count = parseInt(await call(BAL, "0x9207891d"), 16);
+  const head = parseInt(await rpc("eth_blockNumber", []), 16);
+  for (let id = 0; id < count; id++) {
+    const f = path.join(PDIR, `${id}.json`); if (fs.existsSync(f)) continue;
+    const pd = (await call(BAL, "0xac2f0074" + id.toString(16).padStart(64, "0"))).slice(2);
+    const closesAt = parseInt(pd.slice(64, 128), 16), options = parseInt(pd.slice(128, 192), 16);
+    if (now < closesAt) continue;
+    const logs = await getLogs({ address: BAL, topics: [VOTED, "0x" + id.toString(16).padStart(64, "0")] }, CONFIG.ballot.fromBlock, head, 29000);
+    const last = new Map(); for (const l of logs) last.set("0x" + l.topics[2].slice(26), parseInt(l.data, 16));
+    const tally = new Array(options).fill(0), voters = new Array(options).fill(0), rows = [];
+    for (const [voter, option] of last) {
+      const bal = Number(BigInt(await call(TOKEN, "0x70a08231" + voter.slice(2).padStart(64, "0"))) / 10n ** 14n) / 1e4;
+      tally[option] += bal; if (bal > 0) voters[option]++; rows.push({ voter, option, weight: bal });
+    }
+    write(f, { poll: id, ballot: BAL, closesAt: iso(closesAt), countedAt: iso(now), block: head, rule: "last vote per wallet, weighted by PROVEN balance at this block", tally, voters, votes: rows });
+    log(`froze poll ${id}: ${tally.map((t) => Math.round(t)).join(" / ")}`);
+  }
+}
+
 // ---------- 3. site files ----------
 const all = fs.readdirSync(ROUNDS).filter((f) => f.endsWith(".json")).map((f) => read(path.join(ROUNDS, f))).sort((a, b) => a.id - b.id);
 const board = new Map();

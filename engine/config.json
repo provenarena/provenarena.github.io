@@ -43,5 +43,9 @@
       "qwen/qwen3-235b-a22b:free",
       "qwen/qwen3-32b:free"
     ]
-  ]
+  ],
+  "ballot": {
+    "address": null,
+    "fromBlock": 0
+  }
 }
