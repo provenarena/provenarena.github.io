@@ -30,7 +30,7 @@
     const step = W / 70;
     for (const th of threads) {
       const g = ctx.createLinearGradient(0, 0, W, 0);
-      const a = th.hue < 0.5 ? "60,240,255" : "138,92,255";
+      const a = th.hue < 0.5 ? "255,126,182" : "240,168,48";
       g.addColorStop(0, `rgba(${a},0)`); g.addColorStop(0.5, `rgba(${a},.32)`); g.addColorStop(1, `rgba(${a},0)`);
       ctx.strokeStyle = g; ctx.lineWidth = 1.2; ctx.beginPath();
       for (let x = 0; x <= W + step; x += step) { const y = yAt(th, x); x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
@@ -38,7 +38,7 @@
     }
     for (let i = pulses.length - 1; i >= 0; i--) {
       const p = pulses[i]; p.x += p.v; if (p.x > W + 60) { pulses.splice(i, 1); continue; }
-      const th = threads[p.th], y = yAt(th, p.x), c = th.hue < 0.5 ? "60,240,255" : "160,120,255";
+      const th = threads[p.th], y = yAt(th, p.x), c = th.hue < 0.5 ? "255,126,182" : "255,190,90";
       const rg = ctx.createRadialGradient(p.x, y, 0, p.x, y, 26 * p.s); rg.addColorStop(0, `rgba(${c},.9)`); rg.addColorStop(1, `rgba(${c},0)`);
       ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(p.x, y, 26 * p.s, 0, 6.28); ctx.fill();
       ctx.strokeStyle = `rgba(${c},.55)`; ctx.lineWidth = 2; ctx.beginPath();
@@ -71,6 +71,7 @@
           while (box.children.length > 16) box.lastChild.remove();
         }
         if (visible) firePulse(txs);
+        document.dispatchEvent(new CustomEvent("block", { detail: { n, txs } }));
       }
     } catch { setT("tkBlock", "offline"); }
     setTimeout(poll, document.hidden ? 8000 : 1600);
@@ -140,7 +141,7 @@
     return `<svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="url(#sg)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`;
   }
   if ($("lbrows")) {
-  $("lbrows").innerHTML = `<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="sg"><stop offset="0" stop-color="#3cf0ff"/><stop offset="1" stop-color="#8a5cff"/></linearGradient></defs></svg>` +
+  $("lbrows").innerHTML = `<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="sg"><stop offset="0" stop-color="#ff7eb6"/><stop offset="1" stop-color="#f0a830"/></linearGradient></defs></svg>` +
     LB.map((r, i) => `<div class="lr"><span class="rank">${String(i + 1).padStart(2, "0")}</span><span class="nm">${r[0]}</span><span class="num">${r[1]}</span><span class="num">${r[2]}</span><span class="sp">${LBREC ? sparkReal(LBREC[i]) : spark(i + 1)}</span></div>`).join("");
 
   }
@@ -303,9 +304,108 @@
     const odraw = () => { if (!ov) return; ot += reduce ? 0 : 1; const w = oc.clientWidth, h = oc.clientHeight, cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.55;
       ox.clearRect(0, 0, w, h);
       ox.globalCompositeOperation = "lighter";
-      for (const p of ring) { p.a += p.s; const x = cx + Math.cos(p.a) * R * p.r * 1.25, y = cy + Math.sin(p.a) * R * p.r * 0.45; const sz = 1.5 + p.z * 2.5; ox.fillStyle = p.z > 0.5 ? "rgba(60,240,255,.85)" : "rgba(160,120,255,.85)"; ox.fillRect(x - sz / 2, y - sz / 2, sz, sz); }
+      for (const p of ring) { p.a += p.s; const x = cx + Math.cos(p.a) * R * p.r * 1.25, y = cy + Math.sin(p.a) * R * p.r * 0.45; const sz = 1.5 + p.z * 2.5; ox.fillStyle = p.z > 0.5 ? "rgba(255,126,182,.85)" : "rgba(255,190,90,.85)"; ox.fillRect(x - sz / 2, y - sz / 2, sz, sz); }
       ox.globalCompositeOperation = "source-over"; requestAnimationFrame(odraw); };
     new IntersectionObserver(([e]) => { const was = ov; ov = e.isIntersecting && !document.hidden; if (ov && !was) requestAnimationFrame(odraw); }).observe(oc);
+  }
+
+  // ---------- home hero object: ?hero=crystal (default) or ?hero=chart ----------
+  if ($("heroObj")) {
+    const MODE = new URLSearchParams(location.search).get("hero") === "chart" ? "chart" : "crystal";
+    const oc = $("heroObj"), ox = oc.getContext("2d"), obox = oc.parentElement, lbl = $("hlbl");
+    let OW = 0, OH = 0, on = true, flash = 0, blink = 0, lastMin = new Date().getUTCMinutes();
+    const osz = () => { OW = obox.clientWidth; OH = obox.clientHeight; oc.width = OW * DPR; oc.height = OH * DPR; ox.setTransform(DPR, 0, 0, DPR, 0, 0); };
+    new ResizeObserver(osz).observe(obox); osz();
+    const C = (k, a) => `rgba(${Math.round(255 - 15 * k)},${Math.round(126 + 42 * k)},${Math.round(182 - 134 * k)},${a})`;
+    document.addEventListener("block", () => { blink = 1; });
+    if (new URLSearchParams(location.search).has("seal")) setTimeout(() => (flash = 1), 2500);
+    const loop = (fn) => { const f = (now) => { if (!on) return; const m = new Date().getUTCMinutes(); if (lastMin === 59 && m === 0) flash = 1; lastMin = m; fn(now); requestAnimationFrame(f); }; requestAnimationFrame(f); new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting && !document.hidden; if (on && !was) requestAnimationFrame(f); }).observe(oc); };
+
+    if (MODE === "crystal") {
+      lbl.innerHTML = `<small>sealed every hour</small><b id="hcd">--:--</b>`;
+      const orbs = Array.from({ length: 6 }, (_, i) => ({ p: [Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5].map((v) => v * 0.9), v: [0, 0, 0].map(() => (Math.random() - 0.5) * 0.006), k: i / 5 }));
+      const top = [], bot = [];
+      for (let i = 0; i < 6; i++) { const a = (i * Math.PI) / 3 + Math.PI / 6; top.push([Math.cos(a), -0.62, Math.sin(a)]); bot.push([Math.cos(a), 0.62, Math.sin(a)]); }
+      loop((now) => {
+        const t = now / 1000, ry = t * 0.35, rxa = 0.42 + Math.sin(t * 0.3) * 0.08, cx = OW / 2, cy = OH * 0.46, S = Math.min(OW, OH) * 0.3;
+        const rot = ([x, y, z]) => { const x1 = x * Math.cos(ry) - z * Math.sin(ry), z1 = x * Math.sin(ry) + z * Math.cos(ry); const y2 = y * Math.cos(rxa) - z1 * Math.sin(rxa), z2 = y * Math.sin(rxa) + z1 * Math.cos(rxa); return [x1, y2, z2]; };
+        const pr = (p) => { const [x, y, z] = rot(p), d = 3.2 / (3.2 + z); return [cx + x * S * d, cy + y * S * d, z]; };
+        ox.clearRect(0, 0, OW, OH);
+        const g = ox.createRadialGradient(cx, cy, 0, cx, cy, S * 1.9); g.addColorStop(0, `rgba(240,168,48,${0.18 + flash * 0.3})`); g.addColorStop(1, "rgba(12,7,5,0)"); ox.fillStyle = g; ox.fillRect(0, 0, OW, OH);
+        // floor reflection
+        const fg = ox.createRadialGradient(cx, cy + S * 1.35, 0, cx, cy + S * 1.35, S * 1.1); fg.addColorStop(0, "rgba(255,126,182,.12)"); fg.addColorStop(1, "rgba(255,126,182,0)"); ox.fillStyle = fg; ox.beginPath(); ox.ellipse(cx, cy + S * 1.35, S * 1.1, S * 0.18, 0, 0, 6.283); ox.fill();
+        // orbs (players) inside
+        const conv = flash > 0 ? flash : 0;
+        ox.globalCompositeOperation = "lighter";
+        for (const o of orbs) {
+          for (let i = 0; i < 3; i++) { o.p[i] += o.v[i] * (reduce ? 0 : 1); const lim = i === 1 ? 0.5 : 0.62; if (Math.abs(o.p[i]) > lim) { o.v[i] *= -1; o.p[i] = Math.sign(o.p[i]) * lim; } }
+          const q = o.p.map((v) => v * (1 - conv * 0.95)), [x, y, z] = pr(q), r = (5 + (1 - z) * 2.5) * (1 + conv);
+          const rg = ox.createRadialGradient(x, y, 0, x, y, r * 4); rg.addColorStop(0, C(o.k, 0.95)); rg.addColorStop(1, C(o.k, 0)); ox.fillStyle = rg; ox.beginPath(); ox.arc(x, y, r * 4, 0, 6.283); ox.fill();
+        }
+        ox.globalCompositeOperation = "source-over";
+        // wireframe edges, back ones faint
+        const edges = []; for (let i = 0; i < 6; i++) { const j = (i + 1) % 6; edges.push([top[i], top[j]], [bot[i], bot[j]], [top[i], bot[i]]); }
+        for (const [a, b] of edges) {
+          const A = pr(a), B = pr(b), z = (A[2] + B[2]) / 2, front = z < 0, k = (Math.atan2(a[2], a[0]) + 3.14) / 6.283;
+          ox.strokeStyle = C(k, (front ? 0.85 : 0.22) + blink * 0.15 + flash * 0.15); ox.lineWidth = front ? 2.2 : 1.2;
+          ox.beginPath(); ox.moveTo(A[0], A[1]); ox.lineTo(B[0], B[1]); ox.stroke();
+          if (front) { ox.strokeStyle = C(k, 0.12 + blink * 0.1); ox.lineWidth = 8; ox.beginPath(); ox.moveTo(A[0], A[1]); ox.lineTo(B[0], B[1]); ox.stroke(); }
+        }
+        for (const v of [...top, ...bot]) { const P = pr(v); if (P[2] < 0.2) { ox.fillStyle = "#fff3ea"; ox.beginPath(); ox.arc(P[0], P[1], 2.2, 0, 6.283); ox.fill(); } }
+        // seal: check mark appears when locked
+        if (flash > 0) {
+          ox.strokeStyle = `rgba(232,237,255,${Math.min(1, flash * 1.6)})`; ox.lineWidth = 5; ox.lineCap = "round"; ox.lineJoin = "round";
+          ox.beginPath(); ox.moveTo(cx - S * 0.28, cy + S * 0.02); ox.lineTo(cx - S * 0.06, cy + S * 0.24); ox.lineTo(cx + S * 0.32, cy - S * 0.22); ox.stroke();
+          flash = Math.max(0, flash - 0.004);
+        }
+        blink = Math.max(0, blink - 0.04);
+        const d = new Date(), left = 3599 - (d.getUTCMinutes() * 60 + d.getUTCSeconds());
+        setT("hcd", `${String(Math.floor(left / 60)).padStart(2, "0")}:${String(left % 60).padStart(2, "0")}`);
+      });
+    } else {
+      lbl.innerHTML = `<small>ETH / USDG · live from the chain</small><b id="hpx">…</b><span>next hour: <i>up or down?</i></span>`;
+      const POOL = "0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca", SW = "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67";
+      let pts = [], from = 0, drawn = 0;
+      const price = (data) => { const s = Number(BigInt("0x" + data.slice(130, 194))) / 2 ** 96; return s * s * 1e12; };
+      async function load() {
+        try {
+          const head = parseInt(await rpc("eth_blockNumber", []), 16), start = from || head - 28000;
+          const logs = await rpc("eth_getLogs", [{ address: POOL, topics: [SW], fromBlock: "0x" + start.toString(16), toBlock: "0x" + head.toString(16) }]);
+          from = head + 1;
+          pts = pts.concat(logs.map((l) => ({ b: parseInt(l.blockNumber, 16), p: price(l.data) }))).filter((x) => x.b > head - 28800);
+          if (pts.length) setT("hpx", pts.at(-1).p.toFixed(2));
+        } catch {}
+        setTimeout(load, 12000);
+      }
+      load();
+      loop((now) => {
+        ox.clearRect(0, 0, OW, OH);
+        const hz = OH * 0.2, cx = OW * 0.5, t = now / 1000;
+        // perspective floor grid
+        for (let i = 1; i <= 14; i++) { const z = 1 + ((i + t * 0.6) % 14) * 0.35, y = hz + (OH * 0.62) / z; ox.strokeStyle = `rgba(255,170,120,${0.18 / z})`; ox.lineWidth = 1; ox.beginPath(); ox.moveTo(0, y); ox.lineTo(OW, y); ox.stroke(); }
+        for (let i = -6; i <= 6; i++) { ox.strokeStyle = "rgba(255,170,120,.07)"; ox.beginPath(); ox.moveTo(cx + i * OW * 0.02, hz); ox.lineTo(cx + i * OW * 0.32, OH); ox.stroke(); }
+        if (pts.length < 2) return;
+        // bucket into 90 steps
+        const N = 90, b0 = pts[0].b, b1 = pts.at(-1).b, arr = new Array(N).fill(null);
+        for (const x of pts) { const k = Math.min(N - 1, Math.floor(((x.b - b0) / Math.max(1, b1 - b0)) * N)); arr[k] = x.p; }
+        let last = pts[0].p; for (let i = 0; i < N; i++) { if (arr[i] == null) arr[i] = last; last = arr[i]; }
+        const mn = Math.min(...arr), mx = Math.max(...arr), mid = (mn + mx) / 2, span = Math.max(mx - mn, mid * 0.0008);
+        drawn = Math.min(N, drawn + (reduce ? N : 0.9));
+        const P = arr.slice(0, Math.ceil(drawn)).map((v, i) => { const k = i / (N - 1), z = 1 + (1 - k) * 4.2, xw = ((v - mid) / span) * 0.9; return [cx + (xw * OW * 0.5) / z, hz + (OH * 0.62) / z - OH * 0.08 / z, z, k]; });
+        ox.lineCap = "round"; ox.lineJoin = "round";
+        for (let i = 1; i < P.length; i++) { const [x0, y0, z0] = P[i - 1], [x1, y1, , k] = P[i]; ox.strokeStyle = C(1 - k, 0.15 + 0.85 * k); ox.lineWidth = 1 + 3.2 * k; ox.beginPath(); ox.moveTo(x0, y0); ox.lineTo(x1, y1); ox.stroke(); }
+        // glow under the near end
+        const e = P.at(-1); if (!e) return;
+        const pulse = 0.5 + 0.5 * Math.sin(t * 3);
+        const rg = ox.createRadialGradient(e[0], e[1], 0, e[0], e[1], 40 + pulse * 14); rg.addColorStop(0, "rgba(255,126,182,.55)"); rg.addColorStop(1, "rgba(255,126,182,0)"); ox.fillStyle = rg; ox.beginPath(); ox.arc(e[0], e[1], 54, 0, 6.283); ox.fill();
+        ox.fillStyle = "#fff"; ox.beginPath(); ox.arc(e[0], e[1], 5, 0, 6.283); ox.fill();
+        // fork: up or down
+        ox.setLineDash([4, 6]); ox.lineWidth = 2;
+        ox.strokeStyle = `rgba(56,245,168,${0.4 + pulse * 0.5})`; ox.beginPath(); ox.moveTo(e[0], e[1]); ox.lineTo(e[0] + OW * 0.16, e[1] - OH * 0.12); ox.stroke();
+        ox.strokeStyle = `rgba(255,92,138,${0.4 + (1 - pulse) * 0.5})`; ox.beginPath(); ox.moveTo(e[0], e[1]); ox.lineTo(e[0] + OW * 0.16, e[1] + OH * 0.1); ox.stroke();
+        ox.setLineDash([]); ox.font = '600 22px "Space Grotesk", sans-serif'; ox.fillStyle = "rgba(56,245,168,.95)"; ox.fillText("↑", e[0] + OW * 0.17, e[1] - OH * 0.12 + 6); ox.fillStyle = "rgba(255,92,138,.95)"; ox.fillText("↓", e[0] + OW * 0.17, e[1] + OH * 0.1 + 8);
+      });
+    }
   }
   const nav = document.querySelector("nav"), bg = document.querySelector(".burger");
   if (bg) { bg.onclick = () => { nav.classList.toggle("open"); bg.setAttribute("aria-expanded", nav.classList.contains("open")); }; document.querySelectorAll(".mmenu a").forEach((a) => a.addEventListener("click", () => nav.classList.remove("open"))); }
