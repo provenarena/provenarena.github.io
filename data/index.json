@@ -1,12 +1,20 @@
 {
-  "updatedAt": "2026-11-29T07:35:54Z",
+  "updatedAt": "2026-11-29T08:10:43Z",
   "rounds": [
     {
-      "id": 498871,
+      "id": 498872,
       "status": "open",
+      "opensAt": "2026-11-29T08:00:00Z",
+      "startPrice": 1647.2193854026766,
+      "outcome": null,
+      "seal": "67805d91269b32ce6c94ecefb1eb383754bc896c63143e2c4e480e75583a620e"
+    },
+    {
+      "id": 498871,
+      "status": "settled",
       "opensAt": "2026-11-29T07:00:00Z",
       "startPrice": 1648.5770693291047,
-      "outcome": null,
+      "outcome": "down",
       "seal": "689a22ada346e560cbac3f263b702957a42a7d54c3d32136f9b24dedfd2d6f23"
     },
     {

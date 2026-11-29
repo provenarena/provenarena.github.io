@@ -1,0 +1,19 @@
+{
+  "updatedAt": "2026-11-29T08:10:43Z",
+  "rule": "coin flip right, every AI model that gave a valid answer wrong",
+  "upsets": [
+    {
+      "id": 498870,
+      "settledAt": "2026-11-29T07:00:00Z",
+      "outcome": "down",
+      "coin": "down",
+      "ai": [
+        {
+          "name": "gemini-flash-lite-latest",
+          "call": "up",
+          "confidence": 0.55
+        }
+      ]
+    }
+  ]
+}
