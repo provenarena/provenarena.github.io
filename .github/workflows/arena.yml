@@ -1,0 +1,40 @@
+name: arena
+
+# One tick per run. The engine only does what is missing, so extra runs are harmless:
+# the second schedule is a safety net for the delays GitHub sometimes has at the top of the hour.
+on:
+  schedule:
+    - cron: "4 * * * *"
+    - cron: "19 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arena
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run one arena tick
+        run: node engine/run.mjs data
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      - name: Publish the round (this commit is the public seal)
+        run: |
+          git config user.name "proven-arena"
+          git config user.email "proven-arena@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "arena: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
