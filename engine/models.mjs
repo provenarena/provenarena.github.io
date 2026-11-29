@@ -138,3 +138,17 @@ export async function ask(player, snap) {
     return { player: player.id, name: player.name, kind: player.kind, provider: player.provider, model: player.model || null, ms: Date.now() - t0, valid: false, call: null, confidence: null, reason: null, error: String(e.message).slice(0, 300) };
   }
 }
+
+/** One tiny request per candidate model, so a poll only offers models this key can really use. No answers are scored. */
+export async function probe(models) {
+  const key = process.env.GEMINI_API_KEY, out = {};
+  if (!key) return out;
+  for (const m of models) {
+    try {
+      const j = await getJSON(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, { method: "POST", headers: { "x-goog-api-key": key, "content-type": "application/json" },
+        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: "Reply with the single word OK." }] }], generationConfig: { maxOutputTokens: 512 } }) }, 30000);
+      out[m] = j.candidates?.length ? "ok" : "empty reply";
+    } catch (e) { out[m] = String(e.message).slice(0, 120); }
+  }
+  return out;
+}

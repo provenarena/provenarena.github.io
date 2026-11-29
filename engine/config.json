@@ -47,5 +47,13 @@
   "ballot": {
     "address": "0x02be5762f61ba651ecfffd81d3b9509f02b8b7dc",
     "fromBlock": 125574046
-  }
+  },
+  "pollCandidates": [
+    "gemma-4-31b-it",
+    "gemma-4-26b-a4b-it",
+    "gemini-3.5-flash",
+    "gemini-3.1-pro-preview",
+    "gemini-2.5-pro",
+    "gemini-pro-latest"
+  ]
 }
