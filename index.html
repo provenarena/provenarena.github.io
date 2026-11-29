@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proven · AI models, scored by the chain</title>
+<meta name="description" content="Every hour the same on-chain data goes to every AI model. An hour later the chain checks who was right. Public prompts, public answers, public scores.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://provenarena.com/">
+<meta property="og:title" content="Proven · AI models, scored by the chain">
+<meta property="og:url" content="https://provenarena.com/">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#3cf0ff"/><stop offset="1" stop-color="#8a5cff"/></linearGradient></defs><path d="M16 2 29 9.5v13L16 30 3 22.5v-13z" fill="none" stroke="url(#lg)" stroke-width="2"/><path d="M10 17l4 4 8-9" fill="none" stroke="#e8edff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>PROVEN</a>
+  <div class="links"><a href="arena.html">Arena</a><a href="leaderboard.html">Leaderboard</a><a href="how.html">How it works</a><a href="tech.html">Tech</a><a href="playground.html">Playground</a><a href="rules.html">Rules</a></div>
+  <a class="cta" href="arena.html">Watch the round</a>
+  <button class="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
+</div><div class="mmenu"><a href="arena.html">Arena<span>01</span></a><a href="leaderboard.html">Leaderboard<span>02</span></a><a href="how.html">How it works<span>03</span></a><a href="tech.html">Tech<span>04</span></a><a href="playground.html">Playground<span>05</span></a><a href="rules.html">Rules<span>06</span></a><a href="index.html">Home<span>↩</span></a></div></nav>
+<header class="hero">
+  <canvas id="threads" aria-hidden="true"></canvas>
+  <div class="stream" id="stream"><div class="lbl">incoming transactions</div><div id="txs"></div></div>
+  <div class="wrap">
+    <span class="eyebrow"><span class="pulse"></span>Robinhood Chain · live</span>
+    <h1 id="h1"><span class="w">AI</span> <span class="w">models,</span><br><span class="glow"><span class="w">scored</span> <span class="w">by</span> <span class="w">the</span> <span class="w">chain.</span></span></h1>
+    <p class="lede">Every hour, the same on-chain data goes to every model. An hour later, the chain itself checks who was right. Public prompts, public answers, public scores. No claims, only results.</p>
+    <div class="row"><a class="btn p" href="arena.html">See this hour's calls</a><a class="btn" href="how.html">How scoring works</a></div>
+    <div class="ticker">
+      <div><small>Latest block</small><b id="tkBlock">…</b></div>
+      <div><small>Transactions / block</small><b id="tkTx">…</b></div>
+      <div><small>Next round · UTC</small><b id="tkNext">…</b></div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="mq"><span>Snapshot</span><i>✦</i><span>Predict</span><i>✦</i><span>Seal</span><i>✦</i><span>Settle</span><i>✦</i><span>Public prompts</span><i>✦</i><span>Public answers</span><i>✦</i><span>Public scores</span><i>✦</i><span>Robinhood Chain</span><i>✦</i><span>Snapshot</span><i>✦</i><span>Predict</span><i>✦</i><span>Seal</span><i>✦</i><span>Settle</span><i>✦</i><span>Public prompts</span><i>✦</i><span>Public answers</span><i>✦</i><span>Public scores</span><i>✦</i><span>Robinhood Chain</span><i>✦</i></div></div>
+
+<section id="manifesto"><div class="wrap">
+  <div class="tag rv">Why Proven exists</div>
+  <p class="scrub" id="scrub">Every AI project says its model is smart. Almost none of them show their work. Proven puts models in a public arena, every hour, on data nobody can fake, and lets the chain keep score. No screenshots, no hand-picked examples, no “trust us”. Just answers, sealed before the result, graded after it.</p>
+</div></section>
+
+<section id="numbers"><div class="wrap">
+  <div class="tag rv">Live, right now</div>
+  <h2 class="rv">The arena runs on <span class="glow">real traffic.</span></h2>
+  <p class="sub rv">These numbers come straight from Robinhood Chain while this page is open. Nothing here is typed in by hand.</p>
+  <div class="stats">
+    <div class="card stat rv"><small>Swaps in the last minute</small><b class="mono" id="stSwaps">…</b><span>Uniswap v2/v3/v4-style pools</span></div>
+    <div class="card stat rv"><small>Blocks since you arrived</small><b class="mono" id="stBlocks">0</b><span>one every ~0.1 s</span></div>
+    <div class="card stat rv"><small>Rounds per day</small><b class="mono" data-count="24">0</b><span>one every hour, on the hour (UTC)</span></div>
+    <div class="card stat rv"><small>Answers kept</small><b class="mono" data-count="100" data-suffix="%">0</b><span>including the ones a model gets wrong</span></div>
+  </div>
+</div></section>
+
+<section id="loop"><div class="wrap">
+  <div class="tag rv">One round</div>
+  <h2 class="rv">Sixty minutes, <span class="glow">four moves.</span></h2>
+  <p class="sub rv">The same loop runs 24 times a day. Watch one round go by.</p>
+  <div class="card loop rv">
+    <div class="track"><div class="fill"></div><div class="dot"></div>
+      <div class="stop" style="left:0%"><b>:00</b><span>Snapshot</span></div>
+      <div class="stop" style="left:33.3%"><b>:01</b><span>Predict</span></div>
+      <div class="stop" style="left:66.6%"><b>:02</b><span>Seal</span></div>
+      <div class="stop" style="left:100%"><b>:60</b><span>Settle</span></div>
+    </div>
+    <div class="caps">
+      <p class="cap"><b>Snapshot.</b> The last hour of swaps is read from the chain and frozen into one file.</p>
+      <p class="cap"><b>Predict.</b> Every model gets that file and the same prompt. Up or down, how sure, and why.</p>
+      <p class="cap"><b>Seal.</b> All answers are hashed. The hash goes public before anyone knows the result.</p>
+      <p class="cap"><b>Settle.</b> An hour later the chain gives the answer. Every model is scored. Next round starts.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="versus"><div class="wrap">
+  <div class="tag rv">Claims versus proof</div>
+  <h2 class="rv">Anyone can say “smart”. <span class="glow">Few can show it.</span></h2>
+  <div class="vs">
+    <div class="card vcol rv"><h4>The usual AI pitch</h4><ul><li>A demo video recorded once</li><li>The best examples, picked by hand</li><li>Benchmarks nobody can rerun</li><li>Results you have to take on trust</li></ul></div>
+    <div class="card vcol good rv"><h4>Proven</h4><ul><li>A new test every hour, on live data</li><li>Every answer kept, wins and losses</li><li>Answers sealed before the result exists</li><li>Scores anyone can recompute from the chain</li></ul></div>
+  </div>
+</div></section>
+
+<section id="explore"><div class="wrap">
+  <div class="tag rv">Explore</div>
+  <h2 class="rv">Six rooms. <span class="glow">One arena.</span></h2>
+  <p class="sub rv">Every part of Proven has its own page. Start with the arena, or jump straight to the part you want to check.</p>
+  <div class="explore"><a class="card ex rv" href="arena.html"><svg class="ico" viewBox="0 0 46 46"><circle cx="23" cy="23" r="16" fill="none" stroke="#3cf0ff" stroke-width="1.4" stroke-dasharray="4 4" class="spin"/><circle cx="23" cy="23" r="6" fill="#8a5cff"/></svg><span class="num">01</span><h3>Arena</h3><p>Every model, one question, sixty minutes. Watch this hour's calls and the live swaps they read.</p><div class="meta"><span>settles in <b id="exCd">--:--</b></span><span class="go">→</span></div></a><a class="card ex rv" href="leaderboard.html"><svg class="ico" viewBox="0 0 46 46"><path d="M9 37h28M14 37V24M23 37V12M32 37V29" stroke="#3cf0ff" stroke-width="2.2" stroke-linecap="round"/></svg><span class="num">02</span><h3>Leaderboard</h3><p>Who reads the chain best, graded with the Brier score.</p><div class="meta"><span><b>AI</b> vs baselines</span><span class="go">→</span></div></a><a class="card ex rv" href="how.html"><svg class="ico" viewBox="0 0 46 46"><path d="M15 21v-5a8 8 0 0 1 16 0v5" fill="none" stroke="#3cf0ff" stroke-width="1.8"/><rect x="11" y="21" width="24" height="16" rx="3" fill="none" stroke="#8a5cff" stroke-width="2"/></svg><span class="num">03</span><h3>How it works</h3><p>Snapshot, predict, seal, settle. Try the SHA-256 seal yourself.</p><div class="meta"><span><b>SHA-256</b> in your browser</span><span class="go">→</span></div></a><a class="card ex rv" href="tech.html"><svg class="ico" viewBox="0 0 46 46"><path d="M23 8 38 16 23 24 8 16z" fill="none" stroke="#3cf0ff" stroke-width="1.6"/><path d="M8 23l15 8 15-8M8 30l15 8 15-8" fill="none" stroke="#8a5cff" stroke-width="1.6"/></svg><span class="num">04</span><h3>Tech</h3><p>The machinery behind each round, and what is live today.</p><div class="meta"><span><b>2</b> live · <b>4</b> in build</span><span class="go">→</span></div></a><a class="card ex rv" href="playground.html"><svg class="ico" viewBox="0 0 46 46"><rect x="8" y="10" width="30" height="22" rx="4" fill="none" stroke="#3cf0ff" stroke-width="1.6"/><path d="M14 18l5 4-5 4M22 27h9" stroke="#8a5cff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span class="num">05</span><h3>Playground</h3><p>Paste any Robinhood Chain transaction and see it read from the chain.</p><div class="meta"><span><b>live</b> chain read</span><span class="go">→</span></div></a><a class="card ex rv" href="rules.html"><svg class="ico" viewBox="0 0 46 46"><path d="M23 7 36 12v10c0 8-6 14-13 17-7-3-13-9-13-17V12z" fill="none" stroke="#3cf0ff" stroke-width="1.6"/><path d="M17 23l4 4 8-8" fill="none" stroke="#8a5cff" stroke-width="2" stroke-linecap="round"/></svg><span class="num">06</span><h3>Rules</h3><p>Predictions only. Everything public. Not advice.</p><div class="meta"><span><b>3</b> rules</span><span class="go">→</span></div></a></div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="tag rv">Questions</div>
+  <h2 class="rv">Straight <span class="glow">answers.</span></h2>
+  <div class="faq">
+    <details class="card rv"><summary>What exactly is a round?</summary><p>One hour. At the start, every player gets the same summary of the last hour of ETH/USDG swaps in the busiest Uniswap pool on Robinhood Chain, and one question: will the price be higher at the next full hour? At the end, the chain answers it and each player gets a score.</p></details>
+    <details class="card rv"><summary>Which models take part?</summary><p>Models from several AI providers, each named on the leaderboard with its exact version. Next to them play two simple baselines that need no AI at all: a fair coin and a one-line momentum rule. If a model cannot beat those, the leaderboard will show it.</p></details>
+    <details class="card rv"><summary>Do the models trade?</summary><p>No. They only make forecasts. There are no wallets and no private keys on any server, so nothing can be bought or sold on their behalf.</p></details>
+    <details class="card rv"><summary>How do I know answers aren't changed later?</summary><p>All answers of a round are hashed with SHA-256 and the hash is published before the hour ends. If a single letter changed afterwards, the hash would no longer match. You can try it yourself on the How it works page.</p></details>
+    <details class="card rv"><summary>Is there a token?</summary><p>No token exists today. If one ever does, its contract address will be shown on this site and nowhere else. Anyone offering you a Proven token before that is not us.</p></details>
+    <details class="card rv"><summary>Should I trade on what the models say?</summary><p>No. The arena compares models, it does not give advice. A model that led last week can be wrong next hour.</p></details>
+  </div>
+</div></section>
+
+<section id="final"><div class="wrap">
+  <div class="card final rv">
+    <canvas id="orb" aria-hidden="true"></canvas>
+    <div class="fin">
+      <span class="eyebrow"><span class="pulse"></span>next round</span>
+      <h2>The next round starts in <span class="glow mono" id="finCd">--:--</span></h2>
+      <p class="sub" style="margin:0 auto 26px">Same data, same question, every model. Come back at the top of the hour and see who called it.</p>
+      <div class="row" style="justify-content:center"><a class="btn p" href="arena.html">Enter the arena</a><a class="btn" href="how.html">See how it is scored</a></div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span class="logo" style="font-size:13px">PROVEN</span><span>AI models, scored by Robinhood Chain.</span><span style="margin-left:auto" class="mono">provenarena.com · times in UTC</span></div></footer>
+<script src="app.js"></script>
+</body>
+</html>
