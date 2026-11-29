@@ -1,6 +1,6 @@
 {
   "id": 498872,
-  "status": "open",
+  "status": "settled",
   "pair": "ETH/USDG",
   "pool": "0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca",
   "question": "Will the ETH/USDG price on Robinhood Chain be higher at the next full hour than it is now?",
@@ -124,7 +124,12 @@
       "call": "up",
       "confidence": 0.5,
       "reason": "A fair coin. This is the score you get for free.",
-      "raw": null
+      "raw": null,
+      "score": {
+        "pUp": 0.5,
+        "brier": 0.25,
+        "hit": false
+      }
     },
     {
       "player": "baseline/momentum",
@@ -137,7 +142,12 @@
       "call": "down",
       "confidence": 0.55,
       "reason": "Rule: follow the last 20 minutes (1651.72 → 1647.22).",
-      "raw": null
+      "raw": null,
+      "score": {
+        "pUp": 0.45,
+        "brier": 0.2025,
+        "hit": true
+      }
     },
     {
       "player": "google/gemini-3-flash-preview",
@@ -150,7 +160,12 @@
       "call": "down",
       "confidence": 0.58,
       "reason": "The price trended downwards in the final two 10-minute windows, supported by higher sell volume than buy volume, suggesting continued bearish momentum into the next hour.",
-      "raw": "{\"call\":\"down\",\"confidence\":0.58,\"reason\":\"The price trended downwards in the final two 10-minute windows, supported by higher sell volume than buy volume, suggesting continued bearish momentum into the next hour.\"}"
+      "raw": "{\"call\":\"down\",\"confidence\":0.58,\"reason\":\"The price trended downwards in the final two 10-minute windows, supported by higher sell volume than buy volume, suggesting continued bearish momentum into the next hour.\"}",
+      "score": {
+        "pUp": 0.42,
+        "brier": 0.1764,
+        "hit": true
+      }
     },
     {
       "player": "google/gemini-flash-lite-latest",
@@ -163,7 +178,12 @@
       "call": "down",
       "confidence": 0.52,
       "reason": "The price declined slightly toward the end of the hour with heavier selling pressure in the final minutes, suggesting a continuation of minor downward momentum.",
-      "raw": "{\"call\":\"down\",\"confidence\":0.52,\"reason\":\"The price declined slightly toward the end of the hour with heavier selling pressure in the final minutes, suggesting a continuation of minor downward momentum.\"}"
+      "raw": "{\"call\":\"down\",\"confidence\":0.52,\"reason\":\"The price declined slightly toward the end of the hour with heavier selling pressure in the final minutes, suggesting a continuation of minor downward momentum.\"}",
+      "score": {
+        "pUp": 0.48,
+        "brier": 0.2304,
+        "hit": true
+      }
     }
   ],
   "seal": {
@@ -209,5 +229,12 @@
       ]
     },
     "hash": "67805d91269b32ce6c94ecefb1eb383754bc896c63143e2c4e480e75583a620e"
+  },
+  "settlement": {
+    "price": 1624.5507340136046,
+    "block": 125630563,
+    "tx": "0x1f5ebdcaf36c50f570d62b41607cfd68f282d093476dde16611335d18356e9d1",
+    "outcome": "down",
+    "changePct": -1.3762
   }
 }

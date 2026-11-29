@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-11-29T08:10:43Z",
-  "settledRounds": 4,
+  "updatedAt": "2026-11-29T09:08:38Z",
+  "settledRounds": 5,
   "scoring": "mean Brier score, lower is better; invalid answers count as 0.5 probability and never as a hit",
   "players": [
     {
@@ -8,11 +8,11 @@
       "name": "gemini-3-flash-preview",
       "kind": "ai",
       "provider": "google",
-      "rounds": 2,
-      "hits": 1,
+      "rounds": 3,
+      "hits": 2,
       "invalid": 1,
-      "hitRate": 0.5,
-      "brier": 0.205,
+      "hitRate": 0.667,
+      "brier": 0.1955,
       "recent": [
         {
           "id": 498870,
@@ -23,6 +23,11 @@
           "id": 498871,
           "brier": 0.16,
           "hit": true
+        },
+        {
+          "id": 498872,
+          "brier": 0.1764,
+          "hit": true
         }
       ]
     },
@@ -31,11 +36,11 @@
       "name": "Momentum rule",
       "kind": "baseline",
       "provider": "none",
-      "rounds": 4,
-      "hits": 3,
+      "rounds": 5,
+      "hits": 4,
       "invalid": 0,
-      "hitRate": 0.75,
-      "brier": 0.2275,
+      "hitRate": 0.8,
+      "brier": 0.2225,
       "recent": [
         {
           "id": 498868,
@@ -56,6 +61,11 @@
           "id": 498871,
           "brier": 0.2025,
           "hit": true
+        },
+        {
+          "id": 498872,
+          "brier": 0.2025,
+          "hit": true
         }
       ]
     },
@@ -64,10 +74,10 @@
       "name": "Coin flip",
       "kind": "baseline",
       "provider": "none",
-      "rounds": 4,
+      "rounds": 5,
       "hits": 1,
       "invalid": 0,
-      "hitRate": 0.25,
+      "hitRate": 0.2,
       "brier": 0.25,
       "recent": [
         {
@@ -87,6 +97,11 @@
         },
         {
           "id": 498871,
+          "brier": 0.25,
+          "hit": false
+        },
+        {
+          "id": 498872,
           "brier": 0.25,
           "hit": false
         }
@@ -133,11 +148,11 @@
       "name": "gemini-flash-lite-latest",
       "kind": "ai",
       "provider": "google",
-      "rounds": 2,
-      "hits": 1,
+      "rounds": 3,
+      "hits": 2,
       "invalid": 0,
-      "hitRate": 0.5,
-      "brier": 0.2664,
+      "hitRate": 0.667,
+      "brier": 0.2544,
       "recent": [
         {
           "id": 498870,
@@ -146,6 +161,11 @@
         },
         {
           "id": 498871,
+          "brier": 0.2304,
+          "hit": true
+        },
+        {
+          "id": 498872,
           "brier": 0.2304,
           "hit": true
         }
