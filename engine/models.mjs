@@ -73,7 +73,7 @@ function openAICompat({ provider, base, key, prefs, label }) {
       id: `${provider}/${model}`, name: label(model), kind: "ai", provider, model,
       answer: async (snap) => {
         const j = await getJSON(base + "/chat/completions", { method: "POST", headers: { authorization: "Bearer " + key, "content-type": "application/json" },
-          body: JSON.stringify({ model, temperature: 0, max_tokens: 400, messages: [{ role: "system", content: SYSTEM }, { role: "user", content: userPrompt(snap) }] }) });
+          body: JSON.stringify({ model, temperature: 0, max_tokens: 4000, messages: [{ role: "system", content: SYSTEM }, { role: "user", content: userPrompt(snap) }] }) });
         return { raw: j.choices?.[0]?.message?.content ?? "" };
       },
     }));
@@ -84,7 +84,7 @@ function gemini({ key, prefs }) {
   const base = "https://generativelanguage.googleapis.com/v1beta";
   const call = async (model, snap) => {
     const j = await getJSON(`${base}/models/${model}:generateContent`, { method: "POST", headers: { "x-goog-api-key": key, "content-type": "application/json" },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents: [{ role: "user", parts: [{ text: userPrompt(snap) }] }], generationConfig: { temperature: 0, responseMimeType: "application/json", maxOutputTokens: 400 } }) });
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents: [{ role: "user", parts: [{ text: userPrompt(snap) }] }], generationConfig: { temperature: 0, responseMimeType: "application/json", maxOutputTokens: 8192 } }) });
     return j.candidates?.[0]?.content?.parts?.map((p) => p.text).join("") ?? "";
   };
   return async () => {
