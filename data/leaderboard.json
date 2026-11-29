@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-11-29T10:46:52Z",
-  "settledRounds": 6,
+  "updatedAt": "2026-11-29T11:07:49Z",
+  "settledRounds": 7,
   "scoring": "mean Brier score, lower is better; invalid answers count as 0.5 probability and never as a hit",
   "players": [
     {
@@ -8,11 +8,11 @@
       "name": "gemini-3-flash-preview",
       "kind": "ai",
       "provider": "google",
-      "rounds": 4,
+      "rounds": 5,
       "hits": 3,
       "invalid": 1,
-      "hitRate": 0.75,
-      "brier": 0.1827,
+      "hitRate": 0.6,
+      "brier": 0.2134,
       "recent": [
         {
           "id": 498870,
@@ -33,6 +33,11 @@
           "id": 498873,
           "brier": 0.1444,
           "hit": true
+        },
+        {
+          "id": 498874,
+          "brier": 0.3364,
+          "hit": false
         }
       ]
     },
@@ -41,11 +46,11 @@
       "name": "Momentum rule",
       "kind": "baseline",
       "provider": "none",
-      "rounds": 6,
+      "rounds": 7,
       "hits": 5,
       "invalid": 0,
-      "hitRate": 0.833,
-      "brier": 0.2192,
+      "hitRate": 0.714,
+      "brier": 0.2311,
       "recent": [
         {
           "id": 498868,
@@ -76,39 +81,11 @@
           "id": 498873,
           "brier": 0.2025,
           "hit": true
-        }
-      ]
-    },
-    {
-      "player": "google/gemini-flash-lite-latest",
-      "name": "gemini-flash-lite-latest",
-      "kind": "ai",
-      "provider": "google",
-      "rounds": 4,
-      "hits": 3,
-      "invalid": 0,
-      "hitRate": 0.75,
-      "brier": 0.2484,
-      "recent": [
+        },
         {
-          "id": 498870,
+          "id": 498874,
           "brier": 0.3025,
           "hit": false
-        },
-        {
-          "id": 498871,
-          "brier": 0.2304,
-          "hit": true
-        },
-        {
-          "id": 498872,
-          "brier": 0.2304,
-          "hit": true
-        },
-        {
-          "id": 498873,
-          "brier": 0.2304,
-          "hit": true
         }
       ]
     },
@@ -117,10 +94,10 @@
       "name": "Coin flip",
       "kind": "baseline",
       "provider": "none",
-      "rounds": 6,
-      "hits": 2,
+      "rounds": 7,
+      "hits": 3,
       "invalid": 0,
-      "hitRate": 0.333,
+      "hitRate": 0.429,
       "brier": 0.25,
       "recent": [
         {
@@ -150,6 +127,11 @@
         },
         {
           "id": 498873,
+          "brier": 0.25,
+          "hit": true
+        },
+        {
+          "id": 498874,
           "brier": 0.25,
           "hit": true
         }
@@ -187,6 +169,44 @@
         {
           "id": 498869,
           "brier": 0.25,
+          "hit": false
+        }
+      ]
+    },
+    {
+      "player": "google/gemini-flash-lite-latest",
+      "name": "gemini-flash-lite-latest",
+      "kind": "ai",
+      "provider": "google",
+      "rounds": 5,
+      "hits": 3,
+      "invalid": 0,
+      "hitRate": 0.6,
+      "brier": 0.2528,
+      "recent": [
+        {
+          "id": 498870,
+          "brier": 0.3025,
+          "hit": false
+        },
+        {
+          "id": 498871,
+          "brier": 0.2304,
+          "hit": true
+        },
+        {
+          "id": 498872,
+          "brier": 0.2304,
+          "hit": true
+        },
+        {
+          "id": 498873,
+          "brier": 0.2304,
+          "hit": true
+        },
+        {
+          "id": 498874,
+          "brier": 0.2704,
           "hit": false
         }
       ]

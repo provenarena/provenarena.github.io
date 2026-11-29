@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T10:10:11Z",
+  "updatedAt": "2026-11-29T11:07:49Z",
   "note": "model names each provider offered this hour, plus a one-line test of each poll candidate; used to pick poll options that can really join",
   "providers": {
     "google": [
@@ -55,7 +55,7 @@
     ]
   },
   "candidates": {
-    "gemma-4-31b-it": "This operation was aborted",
+    "gemma-4-31b-it": "503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand a",
     "gemma-4-26b-a4b-it": "503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand a",
     "gemini-3.5-flash": "ok",
     "gemini-3.1-pro-preview": "429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing ",
