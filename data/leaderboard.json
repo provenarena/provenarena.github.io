@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T04:03:10Z",
+  "updatedAt": "2026-11-29T04:58:09Z",
   "settledRounds": 0,
   "scoring": "mean Brier score, lower is better; invalid answers count as 0.5 probability and never as a hit",
   "players": []
