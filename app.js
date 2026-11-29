@@ -407,8 +407,35 @@
       });
     }
   }
+
+  // ---------- burn page: PROVEN sent to the dead address, read live ----------
+  if ($("bGrid")) {
+    const TOK = "0x9d0bc8f9a8952aeb8d5f275dbf1e475c5e56b2cd", FROM = 125558416, SUPPLY = 1e9;
+    const TR = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef", DEADT = "0x000000000000000000000000000000000000000000000000000000000000dead";
+    const G = $("bGrid"); for (let i = 0; i < 1000; i++) G.appendChild(document.createElement("i"));
+    const shortA = (a) => a.slice(0, 6) + "…" + a.slice(-4);
+    const ago = (t) => { const s = Math.floor(Date.now() / 1000 - t); return s < 3600 ? Math.floor(s / 60) + " min ago" : s < 86400 ? Math.floor(s / 3600) + " h ago" : Math.floor(s / 86400) + " d ago"; };
+    (async () => {
+      try {
+        const head = parseInt(await rpc("eth_blockNumber", []), 16), logs = [];
+        for (let a = FROM; a <= head; a += 29000) logs.push(...(await rpc("eth_getLogs", [{ address: TOK, topics: [TR, null, DEADT], fromBlock: "0x" + a.toString(16), toBlock: "0x" + Math.min(head, a + 28999).toString(16) }])));
+        const burns = [];
+        for (const l of logs) { const b = await rpc("eth_getBlockByNumber", [l.blockNumber, false]); burns.push({ amt: Number(BigInt(l.data) / 10n ** 14n) / 1e4, from: "0x" + l.topics[1].slice(26), tx: l.transactionHash, block: parseInt(l.blockNumber, 16), t: parseInt(b.timestamp, 16) }); }
+        burns.sort((a, b) => b.block - a.block);
+        const total = burns.reduce((s, b) => s + b.amt, 0), pct = (total / SUPPLY) * 100;
+        { const el = $("bTotal"), end = Math.round(total), t0 = performance.now(); const f = (n) => { const k = Math.min(1, (n - t0) / 1400); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))).toLocaleString("en-US"); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); } setT("bPct", pct.toFixed(2) + "%"); setT("bCount", String(burns.length));
+        if (burns[0]) { setT("bLast", new Date(burns[0].t * 1000).toISOString().slice(11, 16)); setT("bLastAgo", new Date(burns[0].t * 1000).toISOString().slice(0, 10) + " UTC · " + ago(burns[0].t)); } else { setT("bLast", "—"); setT("bLastAgo", "none yet"); }
+        const full = Math.floor(total / 1e6), cells = [...G.children];
+        cells.forEach((c, i) => setTimeout(() => { if (i < full) c.className = "out"; else if (i === full && total % 1e6 > 0) c.className = "part"; }, reduce ? 0 : 400 + i * 12));
+        setT("bGridNote", `${full.toLocaleString("en-US")} of 1,000 squares out`);
+        $("bList").innerHTML = burns.length ? burns.map((b) => `<div class="card bitem in"><span class="stamp">OUT</span><div><div class="amt">${Math.round(b.amt).toLocaleString("en-US")}<small>PROVEN · ${((b.amt / SUPPLY) * 100).toFixed(3)}% of supply</small></div><div class="meta">${new Date(b.t * 1000).toISOString().replace("T", " ").slice(0, 19)} UTC · block ${b.block.toLocaleString("en-US")} · from ${shortA(b.from)}</div></div><a href="https://robinhoodchain.blockscout.com/tx/${b.tx}" target="_blank" rel="noopener">${b.tx.slice(0, 10)}… ↗</a></div>`).join("")
+          : `<div class="card bitem in"><span class="mono" style="color:var(--mute)">No burns yet. The first one will show up here by itself.</span></div>`;
+      } catch (e) { $("bList").innerHTML = `<div class="card bitem in"><span class="mono" style="color:var(--mute)">Could not read the chain right now. Try again in a moment.</span></div>`; }
+    })();
+  }
   const nav = document.querySelector("nav"), bg = document.querySelector(".burger");
   if (bg) { bg.onclick = () => { nav.classList.toggle("open"); bg.setAttribute("aria-expanded", nav.classList.contains("open")); }; document.querySelectorAll(".mmenu a").forEach((a) => a.addEventListener("click", () => nav.classList.remove("open"))); }
+  const caB = $("caBtn"); if (caB) caB.onclick = async () => { try { await navigator.clipboard.writeText(caB.dataset.ca); setT("caOk", "copied ✓"); } catch { prompt("Contract address", caB.dataset.ca); } setTimeout(() => setT("caOk", "copy"), 1800); };
   // reveal on scroll
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
   document.querySelectorAll(".rv").forEach((el) => io.observe(el));
