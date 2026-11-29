@@ -1,6 +1,43 @@
 {
-  "updatedAt": "2026-11-29T04:58:09Z",
-  "settledRounds": 0,
+  "updatedAt": "2026-11-29T05:23:29Z",
+  "settledRounds": 1,
   "scoring": "mean Brier score, lower is better; invalid answers count as 0.5 probability and never as a hit",
-  "players": []
+  "players": [
+    {
+      "player": "baseline/momentum",
+      "name": "Momentum rule",
+      "kind": "baseline",
+      "provider": "none",
+      "rounds": 1,
+      "hits": 1,
+      "invalid": 0,
+      "hitRate": 1,
+      "brier": 0.2025,
+      "recent": [
+        {
+          "id": 498868,
+          "brier": 0.2025,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "player": "baseline/coin-flip",
+      "name": "Coin flip",
+      "kind": "baseline",
+      "provider": "none",
+      "rounds": 1,
+      "hits": 0,
+      "invalid": 0,
+      "hitRate": 0,
+      "brier": 0.25,
+      "recent": [
+        {
+          "id": 498868,
+          "brier": 0.25,
+          "hit": false
+        }
+      ]
+    }
+  ]
 }

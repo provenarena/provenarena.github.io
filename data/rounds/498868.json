@@ -1,6 +1,6 @@
 {
   "id": 498868,
-  "status": "open",
+  "status": "settled",
   "pair": "ETH/USDG",
   "pool": "0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca",
   "question": "Will the ETH/USDG price on Robinhood Chain be higher at the next full hour than it is now?",
@@ -124,7 +124,12 @@
       "call": "up",
       "confidence": 0.5,
       "reason": "A fair coin. This is the score you get for free.",
-      "raw": null
+      "raw": null,
+      "score": {
+        "pUp": 0.5,
+        "brier": 0.25,
+        "hit": false
+      }
     },
     {
       "player": "baseline/momentum",
@@ -137,7 +142,12 @@
       "call": "down",
       "confidence": 0.55,
       "reason": "Rule: follow the last 20 minutes (1642.13 → 1642.04).",
-      "raw": null
+      "raw": null,
+      "score": {
+        "pUp": 0.45,
+        "brier": 0.2025,
+        "hit": true
+      }
     }
   ],
   "seal": {
@@ -169,5 +179,12 @@
       ]
     },
     "hash": "d9212398e35c078654a124fd05becc0dbe53ee21dc8cade049ab7714d765cb81"
+  },
+  "settlement": {
+    "price": 1641.9640212361937,
+    "block": 125518509,
+    "tx": "0xaa2c2cf5ef24de4c2b85112c0bbd442fedebebe096f2678ab7c42c95092aa01a",
+    "outcome": "down",
+    "changePct": -0.0044
   }
 }
