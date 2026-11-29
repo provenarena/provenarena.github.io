@@ -44,6 +44,7 @@ const BASELINES = [
 ];
 
 // ---------------- providers ----------------
+export const AVAILABLE = {}; // model ids each provider offers this run (names only)
 async function getJSON(url, opts = {}, ms = 45000) {
   const ac = new AbortController(); const t = setTimeout(() => ac.abort(), ms);
   try { const r = await fetch(url, { ...opts, signal: ac.signal }); const txt = await r.text(); if (!r.ok) throw new Error(`${r.status} ${txt.slice(0, 200)}`); return JSON.parse(txt); }
@@ -84,12 +85,15 @@ function gemini({ key, prefs }) {
   const base = "https://generativelanguage.googleapis.com/v1beta";
   const call = async (model, snap) => {
     const j = await getJSON(`${base}/models/${model}:generateContent`, { method: "POST", headers: { "x-goog-api-key": key, "content-type": "application/json" },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents: [{ role: "user", parts: [{ text: userPrompt(snap) }] }], generationConfig: { temperature: 0, responseMimeType: "application/json", maxOutputTokens: 8192 } }) });
+      body: JSON.stringify(model.startsWith("gemma")
+        ? { contents: [{ role: "user", parts: [{ text: SYSTEM + "\n\n" + userPrompt(snap) }] }], generationConfig: { temperature: 0, maxOutputTokens: 1024 } }
+        : { systemInstruction: { parts: [{ text: SYSTEM }] }, contents: [{ role: "user", parts: [{ text: userPrompt(snap) }] }], generationConfig: { temperature: 0, responseMimeType: "application/json", maxOutputTokens: 8192 } }) });
     return j.candidates?.[0]?.content?.parts?.map((p) => p.text).join("") ?? "";
   };
   return async () => {
     const list = await getJSON(`${base}/models?pageSize=200`, { headers: { "x-goog-api-key": key } });
     const ids = (list.models || []).filter((m) => (m.supportedGenerationMethods || []).includes("generateContent")).map((m) => m.name.replace(/^models\//, ""));
+    AVAILABLE.google = ids;
     const used = new Set();
     return prefs.map((group) => candidates(ids, group)).filter((c) => c.length).map((cands, slot) => {
       const player = { id: `google/slot${slot + 1}`, name: cands[0], kind: "ai", provider: "google", model: cands[0] };

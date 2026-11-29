@@ -7,7 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { canonical, sha256, hourId, iso } from "./lib.mjs";
 import { snapshot, priceAt, PAIR } from "./snapshot.mjs";
-import { players, ask, QUESTION, SYSTEM, userPrompt } from "./models.mjs";
+import { players, ask, QUESTION, SYSTEM, userPrompt, AVAILABLE } from "./models.mjs";
 
 const DATA = path.resolve(process.argv[2] || "data");
 const ROUNDS = path.join(DATA, "rounds");
@@ -53,6 +53,7 @@ if (!fs.existsSync(roundFile(id))) {
       const promptHash = sha256(SYSTEM + "\n\n" + userPrompt(snap));
       const ps = await players(CONFIG, log);
       const answers = await Promise.all(ps.map((p) => ask(p, snap)));
+      write(path.join(DATA, "models-available.json"), { updatedAt: iso(now), note: "model names each provider offered this hour; used to pick poll options that can really join", providers: AVAILABLE });
       for (const a of answers) log(`  ${a.name.padEnd(28)} ${a.valid ? `${a.call} ${a.confidence}` : "INVALID " + (a.error || "format")}`);
       const sealed = { id, question: QUESTION, opensAt: thisHour, settlesAt: thisHour + 3600, startPrice: start.price, snapshotHash: snapHash, promptHash,
         answers: answers.map(({ player, call, confidence, reason, valid }) => ({ player, call, confidence, reason, valid })) };
