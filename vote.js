@@ -56,6 +56,8 @@ async function send(tx, out) {
   const full = { from: me, ...tx, value: "0x0" };
   out.innerHTML = "simulating…";
   try { await rpc("eth_call", [full, "latest"]); } catch (e) { out.innerHTML = `<span class="bad">✗ ${esc(NICE[why(e)] || why(e))}</span> Nothing was sent.`; throw e; }
+  // give the wallet a gas limit so it does not need to estimate on its own (some wallets fail at that)
+  try { const g = BigInt(await rpc("eth_estimateGas", [full])); full.gas = "0x" + ((g * 13n) / 10n + 20000n).toString(16); } catch {}
   out.innerHTML = "✓ simulation passed, confirm in your wallet…";
   await ensureChain();
   const hash = await ethereum.request({ method: "eth_sendTransaction", params: [full] });
