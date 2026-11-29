@@ -1,0 +1,13 @@
+{
+  "updatedAt": "2026-11-29T04:03:10Z",
+  "rounds": [
+    {
+      "id": 498868,
+      "status": "open",
+      "opensAt": "2026-11-29T04:00:00Z",
+      "startPrice": 1642.0357648404702,
+      "outcome": null,
+      "seal": "d9212398e35c078654a124fd05becc0dbe53ee21dc8cade049ab7714d765cb81"
+    }
+  ]
+}
