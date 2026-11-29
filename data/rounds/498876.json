@@ -1,0 +1,213 @@
+{
+  "id": 498876,
+  "status": "open",
+  "pair": "ETH/USDG",
+  "pool": "0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca",
+  "question": "Will the ETH/USDG price on Robinhood Chain be higher at the next full hour than it is now?",
+  "opensAt": 1795953600,
+  "opensAtIso": "2026-11-29T12:00:00Z",
+  "settlesAt": 1795957200,
+  "settlesAtIso": "2026-11-29T13:00:00Z",
+  "sealedAtIso": "2026-11-29T12:04:29Z",
+  "startPrice": 1636.871525155129,
+  "startBlock": 125727292,
+  "startTx": "0xd16c4c7b0aad3c02e9f9f1900343f1288bad6dea00f2082c43569b1c458cd0d9",
+  "snapshot": {
+    "pair": "ETH/USDG",
+    "pool": "0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca",
+    "from": "2026-11-29T11:00:00Z",
+    "to": "2026-11-29T12:00:00Z",
+    "fromBlock": 125695691,
+    "toBlock": 125727295,
+    "open": 1614.5,
+    "close": 1636.87,
+    "high": 1639.23,
+    "low": 1613.57,
+    "vwap": 1628.15,
+    "changePct": 1.3855,
+    "swaps": 8985,
+    "buys": 4236,
+    "sells": 4749,
+    "volumeUsd": 5147799.06,
+    "buyUsd": 2706802.75,
+    "sellUsd": 2440996.31,
+    "windows": [
+      {
+        "minutes": "0-10",
+        "swaps": 2997,
+        "buys": 1381,
+        "buyUsd": 953430.16,
+        "sellUsd": 863294.21,
+        "close": 1622.5
+      },
+      {
+        "minutes": "10-20",
+        "swaps": 865,
+        "buys": 485,
+        "buyUsd": 211244.23,
+        "sellUsd": 170819.69,
+        "close": 1625.84
+      },
+      {
+        "minutes": "20-30",
+        "swaps": 584,
+        "buys": 297,
+        "buyUsd": 112877.05,
+        "sellUsd": 118596.95,
+        "close": 1625.36
+      },
+      {
+        "minutes": "30-40",
+        "swaps": 2801,
+        "buys": 1214,
+        "buyUsd": 998590.45,
+        "sellUsd": 871087.03,
+        "close": 1635.78
+      },
+      {
+        "minutes": "40-50",
+        "swaps": 824,
+        "buys": 421,
+        "buyUsd": 192669.36,
+        "sellUsd": 211873.54,
+        "close": 1634.21
+      },
+      {
+        "minutes": "50-60",
+        "swaps": 914,
+        "buys": 438,
+        "buyUsd": 237991.49,
+        "sellUsd": 205324.9,
+        "close": 1636.87
+      }
+    ],
+    "biggest": [
+      {
+        "side": "buy",
+        "usd": 18602.87,
+        "price": 1626.58
+      },
+      {
+        "side": "sell",
+        "usd": 17620.72,
+        "price": 1626.89
+      },
+      {
+        "side": "sell",
+        "usd": 17150.58,
+        "price": 1625.3
+      },
+      {
+        "side": "sell",
+        "usd": 15828.99,
+        "price": 1625.99
+      },
+      {
+        "side": "buy",
+        "usd": 15216.42,
+        "price": 1627.33
+      }
+    ]
+  },
+  "snapshotHash": "0dbc56d1a064b0b232d9b3ab900e9c94ae84f479bfad2db8a13cef2567d0b093",
+  "system": "You are taking part in a public forecasting arena. Your answer is published word for word and scored.\nYou get a summary of the last hour of swaps in the WETH/USDG Uniswap v3 pool on Robinhood Chain.\nQuestion: will the price at the next full hour be higher than the 'close' price in the summary?\nAnswer with JSON only, no other text: {\"call\":\"up\" or \"down\",\"confidence\":a number from 0.5 to 1,\"reason\":\"one or two sentences, under 280 characters\"}.\nconfidence is how likely you think your call is right. 0.5 means a coin flip. Being confident and wrong costs more than being unsure.",
+  "promptHash": "c6d177cb45ba6468ef19ad0f57556ca8cbb3d4530875d31758fef0a85089d28a",
+  "answers": [
+    {
+      "player": "baseline/coin-flip",
+      "name": "Coin flip",
+      "kind": "baseline",
+      "provider": "none",
+      "model": null,
+      "ms": 1,
+      "valid": true,
+      "call": "up",
+      "confidence": 0.5,
+      "reason": "A fair coin. This is the score you get for free.",
+      "raw": null
+    },
+    {
+      "player": "baseline/momentum",
+      "name": "Momentum rule",
+      "kind": "baseline",
+      "provider": "none",
+      "model": null,
+      "ms": 1,
+      "valid": true,
+      "call": "up",
+      "confidence": 0.55,
+      "reason": "Rule: follow the last 20 minutes (1635.78 → 1636.87).",
+      "raw": null
+    },
+    {
+      "player": "google/gemini-3-flash-preview",
+      "name": "gemini-3-flash-preview",
+      "kind": "ai",
+      "provider": "google",
+      "model": "gemini-3-flash-preview",
+      "ms": 4511,
+      "valid": true,
+      "call": "up",
+      "confidence": 0.62,
+      "reason": "The price showed strong upward momentum throughout the hour, closing near the session high with buy volume significantly exceeding sell volume, suggesting continued bullish pressure into the next hour.",
+      "raw": "{\"call\":\"up\",\"confidence\":0.62,\"reason\":\"The price showed strong upward momentum throughout the hour, closing near the session high with buy volume significantly exceeding sell volume, suggesting continued bullish pressure into the next hour.\"}"
+    },
+    {
+      "player": "google/gemini-flash-lite-latest",
+      "name": "gemini-flash-lite-latest",
+      "kind": "ai",
+      "provider": "google",
+      "model": "gemini-flash-lite-latest",
+      "ms": 729,
+      "valid": true,
+      "call": "up",
+      "confidence": 0.52,
+      "reason": "The hourly trend showed strong upward momentum closing near the high at 1636.87, and continuing buying pressure may push the price slightly higher in the next hour.",
+      "raw": "{\"call\":\"up\",\"confidence\":0.52,\"reason\":\"The hourly trend showed strong upward momentum closing near the high at 1636.87, and continuing buying pressure may push the price slightly higher in the next hour.\"}"
+    }
+  ],
+  "seal": {
+    "algorithm": "sha256",
+    "of": "canonical JSON of the 'sealed' object",
+    "sealed": {
+      "id": 498876,
+      "question": "Will the ETH/USDG price on Robinhood Chain be higher at the next full hour than it is now?",
+      "opensAt": 1795953600,
+      "settlesAt": 1795957200,
+      "startPrice": 1636.871525155129,
+      "snapshotHash": "0dbc56d1a064b0b232d9b3ab900e9c94ae84f479bfad2db8a13cef2567d0b093",
+      "promptHash": "c6d177cb45ba6468ef19ad0f57556ca8cbb3d4530875d31758fef0a85089d28a",
+      "answers": [
+        {
+          "player": "baseline/coin-flip",
+          "call": "up",
+          "confidence": 0.5,
+          "reason": "A fair coin. This is the score you get for free.",
+          "valid": true
+        },
+        {
+          "player": "baseline/momentum",
+          "call": "up",
+          "confidence": 0.55,
+          "reason": "Rule: follow the last 20 minutes (1635.78 → 1636.87).",
+          "valid": true
+        },
+        {
+          "player": "google/gemini-3-flash-preview",
+          "call": "up",
+          "confidence": 0.62,
+          "reason": "The price showed strong upward momentum throughout the hour, closing near the session high with buy volume significantly exceeding sell volume, suggesting continued bullish pressure into the next hour.",
+          "valid": true
+        },
+        {
+          "player": "google/gemini-flash-lite-latest",
+          "call": "up",
+          "confidence": 0.52,
+          "reason": "The hourly trend showed strong upward momentum closing near the high at 1636.87, and continuing buying pressure may push the price slightly higher in the next hour.",
+          "valid": true
+        }
+      ]
+    },
+    "hash": "11e2a8050939f15f8424ebf680f986a7ca85d41c4c9b1af845c3efe072894c88"
+  }
+}

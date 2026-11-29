@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T11:44:22Z",
+  "updatedAt": "2026-11-29T12:04:10Z",
   "rule": "coin flip right, every AI model that gave a valid answer wrong",
   "upsets": [
     {
