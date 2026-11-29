@@ -50,9 +50,13 @@ async function getJSON(url, opts = {}, ms = 45000) {
   finally { clearTimeout(t); }
 }
 
-// exact id first; otherwise the first id that starts with a preferred prefix (a "flash" prefix never picks a "lite" model)
-const pick = (available, prefs) => prefs.find((p) => available.includes(p)) ||
-  prefs.map((p) => available.find((a) => a.startsWith(p) && (p.includes("lite") || !a.includes("lite")) && !/embed|tts|image|audio|live|vision/i.test(a))).find(Boolean);
+// candidates in preference order: for each preferred name, the exact id, then ids that start with it
+// (a "flash" prefix never picks a "lite" model, and media/embedding models are skipped)
+const candidates = (available, prefs) => [...new Set(prefs.flatMap((p) => [
+  ...available.filter((a) => a === p),
+  ...available.filter((a) => a !== p && a.startsWith(p) && (p.includes("lite") || !a.includes("lite")) && !/embed|tts|image|audio|live|vision/i.test(a)).sort().reverse(),
+]))];
+const pick = (available, prefs) => candidates(available, prefs)[0];
 
 /** OpenAI-compatible providers (Groq, OpenRouter, ...). */
 function openAICompat({ provider, base, key, prefs, label }) {
@@ -78,17 +82,28 @@ function openAICompat({ provider, base, key, prefs, label }) {
 
 function gemini({ key, prefs }) {
   const base = "https://generativelanguage.googleapis.com/v1beta";
+  const call = async (model, snap) => {
+    const j = await getJSON(`${base}/models/${model}:generateContent`, { method: "POST", headers: { "x-goog-api-key": key, "content-type": "application/json" },
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents: [{ role: "user", parts: [{ text: userPrompt(snap) }] }], generationConfig: { temperature: 0, responseMimeType: "application/json", maxOutputTokens: 400 } }) });
+    return j.candidates?.[0]?.content?.parts?.map((p) => p.text).join("") ?? "";
+  };
   return async () => {
     const list = await getJSON(`${base}/models?pageSize=200`, { headers: { "x-goog-api-key": key } });
     const ids = (list.models || []).filter((m) => (m.supportedGenerationMethods || []).includes("generateContent")).map((m) => m.name.replace(/^models\//, ""));
-    return prefs.map((group) => pick(ids, group)).filter(Boolean).map((model) => ({
-      id: `google/${model}`, name: model, kind: "ai", provider: "google", model,
-      answer: async (snap) => {
-        const j = await getJSON(`${base}/models/${model}:generateContent`, { method: "POST", headers: { "x-goog-api-key": key, "content-type": "application/json" },
-          body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents: [{ role: "user", parts: [{ text: userPrompt(snap) }] }], generationConfig: { temperature: 0, responseMimeType: "application/json", maxOutputTokens: 400 } }) });
-        return { raw: j.candidates?.[0]?.content?.parts?.map((p) => p.text).join("") ?? "" };
-      },
-    }));
+    const used = new Set();
+    return prefs.map((group) => candidates(ids, group)).filter((c) => c.length).map((cands, slot) => {
+      const player = { id: `google/slot${slot + 1}`, name: cands[0], kind: "ai", provider: "google", model: cands[0] };
+      player.answer = async (snap) => {
+        let lastErr;
+        for (const model of cands) {
+          if (used.has(model)) continue;
+          try { const raw = await call(model, snap); used.add(model); player.model = model; player.name = model; player.id = `google/${model}`; return { raw }; }
+          catch (e) { lastErr = e; if (!/\b(404|400|403)\b|not found|no longer available|not supported/i.test(e.message)) throw e; }
+        }
+        throw lastErr || new Error("no usable model");
+      };
+      return player;
+    });
   };
 }
 
