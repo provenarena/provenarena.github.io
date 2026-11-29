@@ -45,7 +45,7 @@
     ]
   ],
   "ballot": {
-    "address": null,
-    "fromBlock": 0
+    "address": "0x02be5762f61ba651ecfffd81d3b9509f02b8b7dc",
+    "fromBlock": 125574046
   }
 }

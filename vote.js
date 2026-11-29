@@ -2,8 +2,8 @@
 // and let a holder vote from their own wallet (simulate first, then sign). Admin tools appear only for the arena wallet.
 import { encodeFunctionData, encodeDeployData, decodeEventLog, decodeErrorResult, getContractAddress, toHex } from "/viem.min.js";
 
-const BALLOT = null;            // set after the arena wallet deploys the ballot
-const BALLOT_BLOCK = 0;         // block of that deployment
+const BALLOT = "0x02be5762f61ba651ecfffd81d3b9509f02b8b7dc"; // ProvenBallot, deployed by the arena wallet
+const BALLOT_BLOCK = 125574046;  // block of that deployment
 const RPC = "https://rpc.mainnet.chain.robinhood.com", CHAIN = 4663, EXP = "https://robinhoodchain.blockscout.com";
 const TOKEN = "0x9d0bc8f9a8952aeb8d5f275dbf1e475c5e56b2cd", ARENA = "0xfd66dbb5e56f323041788a699f7f5bc89406447a";
 const B = await (await fetch("/ballot.json")).json();
